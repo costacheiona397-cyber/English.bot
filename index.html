@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>English Tutor — AI Chat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#06b6d4">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>English Tutor — AI Chat</h1>
+      <button id="installBtn" style="display:none">Install</button>
+    </header>
+
+    <main id="chat">
+      <div id="messages"></div>
+    </main>
+
+    <form id="form" autocomplete="off">
+      <input id="input" placeholder="Write in English..."/>
+      <button type="submit">Send</button>
+    </form>
+
+    <aside class="settings">
+      <h3>Settings</h3>
+      <label>
+        OpenAI API Key:
+        <input id="apiKey" placeholder="sk-..." />
+      </label>
+      <p class="hint">Paste your OpenAI API key here to enable the AI assistant (kept only locally).</p>
+      <label>
+        Tone:
+        <select id="tone">
+          <option value="friendly">Friendly</option>
+          <option value="formal">Formal</option>
+          <option value="casual">Casual</option>
+        </select>
+      </label>
+      <button id="clearBtn">Clear Conversation</button>
+    </aside>
+  </div>
+
+  <template id="msgTpl">
+    <div class="message">
+      <div class="meta"></div>
+      <div class="content"></div>
+    </div>
+  </template>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js').catch(console.error);
+    }
+  </script>
+</body>
+</html>
